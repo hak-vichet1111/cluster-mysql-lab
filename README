@@ -1,0 +1,43 @@
+## Docker installation 
+- sudo apt update
+- sudo apt install docker.io docker-compose -y
+- docker --version
+- sudo systemctl enable docker.service
+
+# Run docker compose 
+- sudo docker compose up -d 
+- sudo docker compose down -v 
+- sudo docker restart mysql-primary
+- sudo docker restart mysql-replica
+
+# Access docker container 
+- sudo docker exec -it mysql-primary mysql -uroot -prootpass 
+- sudo docker exec -it mysql-replica mysql -uroot -prootpass 
+
+## Primary mysql 
+
+- SHOW BINARY LOG STATUS;
+- SHOW VARIABLES LIKE 'log_bin';
+- SHOW VARIABLES LIKE 'server_id';
+
+- SHOW BINARY LOG STATUS; #to confirm log_file and position number
+
+
+## Replica mysql 
+- SHOW VARIABLES LIKE 'log_bin';
+- SHOW VARIABLES LIKE 'server_id';
+# Access docker container and log to mysql 
+- STOP REPLICA;
+- RESET REPLICA ALL;
+
+- CHANGE REPLICATION SOURCE TO
+  SOURCE_HOST='mysql-primary',
+  SOURCE_USER='replica',
+  SOURCE_PASSWORD='replica_pass',
+  SOURCE_LOG_FILE='mysql-bin.000004',
+  SOURCE_LOG_POS=1058;
+
+- START REPLICA;
+- SHOW REPLICA STATUS\G
+
+
